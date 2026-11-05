@@ -61,7 +61,21 @@ if (form) {
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   };
 
+  // hCaptcha writes its token into this field once the guest ticks the box
+  const captchaToken = () => (form.querySelector('[name="h-captcha-response"]')?.value || "").trim();
+  const resetCaptcha = () => {
+    try {
+      window.hcaptcha?.reset();
+    } catch {}
+  };
+
   async function sendEmail(subject, text, button) {
+    const captcha = captchaToken();
+    if (!captcha) {
+      error.textContent = "Please tick the “I am human” box before sending by email.";
+      form.querySelector(".booking-captcha")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const label = button.innerHTML;
     button.disabled = true;
     button.textContent = "Sending…";
@@ -80,19 +94,30 @@ if (form) {
             // Web3Forms uses "email" as the reply-to, so replying answers the guest directly
             ...(value("email") ? { email: value("email") } : {}),
             message: text,
+            "h-captcha-response": captcha,
           }),
         });
         const result = await res.json().catch(() => ({}));
-        if (!res.ok || !result.success) throw new Error(result.message || `HTTP ${res.status}`);
+        if (!res.ok || !result.success) {
+          const err = new Error(result.message || `HTTP ${res.status}`);
+          err.captcha = /captcha/i.test(result.message || "");
+          throw err;
+        }
       }
       error.classList.add("is-success");
       error.textContent = "Thank you! Your request has been sent. Our reservations team will contact you shortly.";
       form.reset();
       picker.clear();
-    } catch {
-      // Sending failed (offline, blocked, key problem): fall back to the mail app
-      openMailApp(subject, text);
+    } catch (err) {
+      if (err?.captcha) {
+        // Expired or rejected check: let the guest tick the box again
+        error.textContent = "The “I am human” check expired. Please tick it again and resend.";
+      } else {
+        // Sending failed (offline, blocked, key problem): fall back to the mail app
+        openMailApp(subject, text);
+      }
     } finally {
+      resetCaptcha();
       button.disabled = false;
       button.innerHTML = label;
     }

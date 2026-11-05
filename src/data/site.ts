@@ -36,6 +36,8 @@ export const site = {
   address: "P.O. Box 101, Chamkhar, Bumthang, Bhutan",
   // Web3Forms access key for the booking form's "Send via Email" (public by design; emails go to the inbox registered with it)
   web3formsKey: "fbe57cb2-0b42-44ca-8c39-34a7dd2ba787",
+  // hCaptcha site key Web3Forms provides for free plans (paid plans can use their own)
+  hcaptchaSitekey: "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
 };
 
 /** tel: link for a number written as on the content document ("03 631602", "+975 16169333") */
