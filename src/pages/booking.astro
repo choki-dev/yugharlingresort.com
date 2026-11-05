@@ -27,8 +27,8 @@ import { rooms, site, booking, telHref, url, img } from "../data/site";
 
     <section class="section section--mist" id="booking-form">
       <div class="container booking-page">
-        <!-- data-api: the Worker's /api/booking (PUBLIC_BOOKING_API points the GitHub Pages preview at the Worker) -->
-        <form class="booking-request reveal" id="bookingRequest" novalidate data-whatsapp={site.reservationWhatsapp} data-email={site.email} data-api={import.meta.env.PUBLIC_BOOKING_API || url("/api/booking")}>
+        <!-- data-key: Web3Forms access key (public by design); requests are emailed to the inbox registered with that key -->
+        <form class="booking-request reveal" id="bookingRequest" novalidate data-whatsapp={site.reservationWhatsapp} data-email={site.email} data-key={site.web3formsKey}>
           <SectionTitle label="Booking" thin="Reservation request" title="Book Your Stay" />
 
           <fieldset>

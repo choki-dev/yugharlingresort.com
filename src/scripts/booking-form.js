@@ -1,4 +1,4 @@
-/* Booking page: validate the request and send it as a WhatsApp message or an email (via the Worker and Resend) */
+/* Booking page: validate the request and send it as a WhatsApp message or an email (via Web3Forms) */
 import flatpickr from "flatpickr";
 
 const form = document.getElementById("bookingRequest");
@@ -66,18 +66,31 @@ if (form) {
     button.disabled = true;
     button.textContent = "Sending…";
     try {
-      const res = await fetch(form.dataset.api, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: value("name"), phone: value("phone"), email: value("email"), website: value("website"), subject, text }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Hidden "website" field: people leave it empty, form-filling bots don't. Pretend it worked.
+      if (!value("website")) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: form.dataset.key,
+            subject,
+            from_name: "Yugharling Website",
+            name: value("name"),
+            phone: value("phone"),
+            // Web3Forms uses "email" as the reply-to, so replying answers the guest directly
+            ...(value("email") ? { email: value("email") } : {}),
+            message: text,
+          }),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) throw new Error(result.message || `HTTP ${res.status}`);
+      }
       error.classList.add("is-success");
       error.textContent = "Thank you! Your request has been sent. Our reservations team will contact you shortly.";
       form.reset();
       picker.clear();
     } catch {
-      // No Worker here (e.g. the GitHub Pages preview) or sending failed: fall back to the mail app
+      // Sending failed (offline, blocked, key problem): fall back to the mail app
       openMailApp(subject, text);
     } finally {
       button.disabled = false;
@@ -126,7 +139,7 @@ if (form) {
       "Please let me know if this is available. Thank you!",
     ].filter((l) => l !== null);
 
-    // Send via Email posts to the Worker (Resend); if that can't be reached, it opens the guest's mail app instead
+    // Send via Email posts to Web3Forms; if that fails, it opens the guest's mail app instead
     if (e.submitter?.value === "email") {
       const subject = `Booking request: ${value("name")}, ${pretty(checkin)} – ${pretty(checkout)}`;
       sendEmail(subject, lines.join("\n"), e.submitter);

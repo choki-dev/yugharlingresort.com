@@ -34,6 +34,8 @@ export const site = {
   whatsapp: "97516169333",
   reservationWhatsapp: "97517851167",
   address: "P.O. Box 101, Chamkhar, Bumthang, Bhutan",
+  // Web3Forms access key for the booking form's "Send via Email" (public by design; emails go to the inbox registered with it)
+  web3formsKey: "fbe57cb2-0b42-44ca-8c39-34a7dd2ba787",
 };
 
 /** tel: link for a number written as on the content document ("03 631602", "+975 16169333") */
