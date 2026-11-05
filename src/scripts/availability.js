@@ -1,6 +1,6 @@
 /* Availability page, as on the33rdes.com: stay summary, a notice when the request can't be made
-   online, and per room a status line, the stay total, Book Now (booking form, pre-filled) and
-   Reserve Now carrying the stay to the reservations WhatsApp */
+   online, and per room a status line, the stay total, Mail Now (booking form, pre-filled) and
+   WhatsApp Now carrying the stay to the reservations WhatsApp */
 import { bookUrl, fromISO, readStayParams } from "./stay-params.js";
 
 const list = document.getElementById("availabilityList");

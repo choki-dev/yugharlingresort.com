@@ -30,7 +30,7 @@ export const site = {
   email2: "trepatsang@gmail.com",
   website: "yugharlingresort.com",
   // WhatsApp numbers: digits only, with country code (e.g. "97517123456").
-  // reservationWhatsapp receives the booking form and Reserve Now requests; whatsapp (front desk) the general chats.
+  // reservationWhatsapp receives the booking form and WhatsApp Now requests; whatsapp (front desk) the general chats.
   whatsapp: "97516169333",
   reservationWhatsapp: "97517851167",
   address: "P.O. Box 101, Chamkhar, Bumthang, Bhutan",

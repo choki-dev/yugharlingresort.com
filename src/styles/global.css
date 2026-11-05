@@ -865,7 +865,7 @@ h5 { font-size: 18px; line-height: 1.39em; letter-spacing: .075em; }
 .avail-card__status.is-warn { color: #8a5a1c; }
 .avail-card__status:empty { display: none; }
 .avail-card.is-disabled .avail-card__actions .btn { opacity: .5; pointer-events: none; }
-/* Book Now + Reserve Now stacked at the same width */
+/* Mail Now + WhatsApp Now stacked at the same width */
 .avail-card__actions:has(.js-book) { align-items: stretch; min-width: 240px; }
 .avail-card__actions:has(.js-book) .link-more { align-self: center; }
 

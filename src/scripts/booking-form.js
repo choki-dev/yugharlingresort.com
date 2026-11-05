@@ -26,7 +26,7 @@ if (form) {
     if (opt) opt.selected = true;
   }
 
-  // ?checkin=&checkout=&adults=&children=&rooms= (Book Now on the availability page) pre-fill the stay
+  // ?checkin=&checkout=&adults=&children=&rooms= (Mail Now on the availability page) pre-fill the stay
   const fromISO = (s) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
