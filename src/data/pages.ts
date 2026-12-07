@@ -84,3 +84,30 @@ export const contact = {
   mapEmbed: "https://maps.google.com/maps?q=Yu-Gharling%20Resort%20%26%20Spa&t=m&z=12&output=embed&iwloc=near",
   mapLink: "https://www.google.com/maps/search/?api=1&query=Yu-Gharling%20Resort%20%26%20Spa%20Bumthang",
 };
+
+// How to reach the resort (Contact page, #getting-here). Times are typical and depend on road works,
+// weather and the flight schedule: please confirm before relying on them.
+export const gettingHere = {
+  intro: "Yugharling sits in Chamkhar town in the Bumthang valley of central Bhutan. Most guests arrive through Paro International Airport and continue by a short domestic flight or a scenic drive across the country.",
+  directions: "https://www.google.com/maps/dir/?api=1&destination=Yu-Gharling%20Resort%20%26%20Spa%20Bumthang",
+  ways: [
+    {
+      icon: "plane",
+      title: "By Air",
+      points: [
+        "International flights land at Paro International Airport (PBH).",
+        "Domestic flights connect Paro with Bathpalathang Airport (BUT) in Bumthang, a flight of about 30–40 minutes.",
+        "The airport is only a few minutes' drive from the resort; flights are limited and seasonal, so book early.",
+      ],
+    },
+    {
+      icon: "car",
+      title: "By Road",
+      points: [
+        "From Thimphu, the East–West Highway crosses Dochula, Punakha/Wangdue and Trongsa to Bumthang.",
+        "The drive is roughly 270 km and takes about 7–9 hours, with stops at mountain passes and dzongs along the way.",
+        "From Paro add about 1 hour; many guests break the journey with a night in Punakha or Trongsa.",
+      ],
+    },
+  ],
+};

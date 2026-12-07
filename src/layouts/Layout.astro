@@ -11,6 +11,11 @@ import "@fontsource/roboto/latin-300.css";
 import "@fontsource/roboto/latin-400.css";
 import "@fontsource/roboto/latin-500.css";
 import "../styles/global.css";
+// Fonts used above the fold on every page (hero title, body text, nav and labels): preloaded so they
+// download alongside the stylesheet instead of after it. Same files the @fontsource CSS points at.
+import fontHead from "@fontsource/cormorant-upright/files/cormorant-upright-latin-500-normal.woff2?url";
+import fontBody from "@fontsource/roboto/files/roboto-latin-300-normal.woff2?url";
+import fontLabel from "@fontsource/inconsolata/files/inconsolata-latin-300-normal.woff2?url";
 import IconSprite from "../components/IconSprite.astro";
 import { site, url, img, rooms, socials } from "../data/site";
 
@@ -54,6 +59,7 @@ const hotelSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {[fontHead, fontBody, fontLabel].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url("/sitemap-index.xml")} />

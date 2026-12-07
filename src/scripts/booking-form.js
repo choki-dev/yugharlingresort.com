@@ -61,6 +61,30 @@ if (form) {
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   };
 
+  // hCaptcha's script is heavy, so load it only when the form scrolls near the screen or is used
+  let captchaLoaded = false;
+  const loadCaptcha = () => {
+    if (captchaLoaded) return;
+    captchaLoaded = true;
+    const s = document.createElement("script");
+    s.src = "https://js.hcaptcha.com/1/api.js";
+    s.async = true;
+    document.head.appendChild(s);
+  };
+  const captchaBox = form.querySelector(".booking-captcha");
+  if (captchaBox && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        loadCaptcha();
+      }
+    }, { rootMargin: "600px 0px" });
+    io.observe(captchaBox);
+  } else {
+    loadCaptcha();
+  }
+  form.addEventListener("focusin", loadCaptcha, { once: true });
+
   // hCaptcha writes its token into this field once the guest ticks the box
   const captchaToken = () => (form.querySelector('[name="h-captcha-response"]')?.value || "").trim();
   const resetCaptcha = () => {

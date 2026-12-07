@@ -10,4 +10,6 @@ export default defineConfig({
   base: process.env.BASE_PATH || "/",
   trailingSlash: "ignore",
   integrations: [sitemap()],
+  // Start loading a page as soon as a visitor hovers or taps its link, so the next page opens almost instantly
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 });

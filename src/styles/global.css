@@ -865,9 +865,6 @@ h5 { font-size: 18px; line-height: 1.39em; letter-spacing: .075em; }
 .avail-card__status.is-warn { color: #8a5a1c; }
 .avail-card__status:empty { display: none; }
 .avail-card.is-disabled .avail-card__actions .btn { opacity: .5; pointer-events: none; }
-/* Mail Now + WhatsApp Now stacked at the same width */
-.avail-card__actions:has(.js-book) { align-items: stretch; min-width: 240px; }
-.avail-card__actions:has(.js-book) .link-more { align-self: center; }
 
 /* Zig-zag room cards: photo with the tour-card price tag + text column */
 .avail-card {
@@ -902,10 +899,12 @@ article.avail-card:nth-of-type(even) .avail-card__media { order: 2; }
 .avail-card__rate div span { margin-left: 6px; font-size: 14px; color: var(--muted); }
 .avail-card__note { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .avail-card__note.is-warning { color: var(--teal-dark); }
-.avail-card__actions { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.avail-card__foot .link-more { margin-bottom: 6px; }
+/* Mail Now + WhatsApp Now side by side under the rate, aligned right (stacked when too narrow) */
+.avail-card__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 .avail-card > * { min-width: 0; }
 .avail-card__body h3 { overflow-wrap: break-word; }
-.avail-card__actions .btn { padding-left: 40px; padding-right: 36px; }
+.avail-card__actions .btn { min-width: 168px; padding: 9px 18px; font-size: 13px; letter-spacing: .2em; }
 
 /* Dark contact band */
 .avail-cta { text-align: center; }
@@ -954,7 +953,7 @@ article.avail-card:nth-of-type(even) .avail-card__media { order: 2; }
 .destinations__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 290px;
+  grid-auto-rows: minmax(290px, auto); /* the intro tile grows if its text and buttons need more room */
   gap: 20px;
 }
 .dest {
@@ -975,6 +974,9 @@ article.avail-card:nth-of-type(even) .avail-card__media { order: 2; }
 }
 .dest--intro::after { display: none; }
 .dest--intro h3 { color: var(--white); margin: 10px 0 14px; }
+.dest__note { margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,.7); }
+.dest__actions { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 20px; }
+.dest__actions .btn--small { padding: 8px 22px; }
 
 /* Bumthang page: photo cards with the title on a white band below the image */
 .exp-card { display: flex; flex-direction: column; background: var(--white); box-shadow: 0 10px 30px rgba(27,34,64,.08); }
@@ -1305,6 +1307,16 @@ a.feature:hover h4 { color: var(--teal); }
 .contact-links__title { margin: 30px 0 14px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 14px 34px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+/* Book Your Stay + How to Get Here: slimmer side padding so both fit on one row beside the map */
+.contact-actions .btn { padding-left: 32px; padding-right: 28px; }
+/* Getting here: By Air / By Road cards */
+.routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.route { padding: 40px; background: var(--white); box-shadow: 0 10px 30px rgba(27,34,64,.06); }
+.route__icon { width: 40px; height: 40px; color: var(--teal); margin-bottom: 14px; }
+.route h4 { margin: 0 0 12px; }
+.route ul { margin: 0; padding-left: 18px; }
+.route li { margin: 6px 0; line-height: 1.6; }
+.routes__actions { display: flex; justify-content: center; margin-top: 40px; }
 
 /* ==========================================================================
    Responsive
@@ -1428,8 +1440,8 @@ a.feature:hover h4 { color: var(--teal); }
   .avail-card__media { min-height: 260px; }
   .avail-card__body { padding: 40px 22px; }
   .avail-card__body .step__num { top: 26px; right: 22px; font-size: 48px; }
+  .avail-card__actions { justify-content: flex-start; }
   .avail-card__body h3 { font-size: clamp(24px, 7.5vw, 30px); padding-right: 50px; }
-  .avail-card__actions { align-items: flex-start; }
 
   .check-list, .check-list--3, .spec-list { grid-template-columns: 1fr; }
   .room-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 8px; }
@@ -1446,6 +1458,8 @@ a.feature:hover h4 { color: var(--teal); }
   .booking-aside { grid-template-columns: 1fr; }
   .booking-aside__card { padding: 36px 26px; }
   .contact-cards { grid-template-columns: 1fr; }
+  .routes { grid-template-columns: 1fr; }
+  .route { padding: 30px 24px; }
   .contact-map { min-height: 360px; }
   .steps { grid-template-columns: 1fr; gap: 36px; }
   .testimonial blockquote { font-size: 22px; }

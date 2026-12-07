@@ -103,11 +103,11 @@ import { rooms, site, booking, telHref, url, img } from "../data/site";
           <!-- Spam trap: hidden from people, bots fill it in -->
           <label class="form-trap" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
 
-          <!-- hCaptcha (Web3Forms' free shared site key): required for Send via Email -->
+          <!-- hCaptcha (Web3Forms' free shared site key): required for Send via Email.
+               Its script is loaded by booking-form.js only once the form comes near the screen. -->
           <div class="booking-captcha">
             <div class="h-captcha" data-sitekey={site.hcaptchaSitekey}></div>
           </div>
-          <script is:inline src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
           <p class="form-error" id="bookingError" role="alert"></p>
           <div class="booking-request__submit">

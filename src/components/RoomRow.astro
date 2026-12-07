@@ -1,6 +1,6 @@
 ---
-// Zig-zag room card (same look as the facility cards) with View Room + WhatsApp Now.
-// On the availability page (book) it also gets Mail Now, and the data-* attributes let
+// Zig-zag room card (same look as the facility cards) with Mail Now (booking form), WhatsApp Now and View Room.
+// On the availability page (book) it also gets the stay status line, and the data-* attributes let
 // scripts/availability.js show the stay status and total and rewrite both buttons.
 import Icon from "./Icon.astro";
 import { site, whatsappLink, url, type rooms } from "../data/site";
@@ -8,7 +8,7 @@ import { site, whatsappLink, url, type rooms } from "../data/site";
 interface Props {
   room: (typeof rooms)[number];
   index: number;
-  /** Availability page: adds Mail Now and the stay status line */
+  /** Availability page: adds the stay status line */
   book?: boolean;
 }
 const { room: r, index, book = false } = Astro.props;
@@ -42,11 +42,11 @@ const reserve = whatsappLink(["I would like to make a reservation:", `• Room t
         <div><strong>{r.price}</strong><span>/ night</span></div>
         <p class="avail-card__note js-stay-note" hidden></p>
       </div>
-      <div class="avail-card__actions">
-        {book && <a class="btn btn--teal js-book" href={`${url("/booking/")}?room=${r.slug}#booking-form`}>Mail Now</a>}
-        <a class:list={["btn js-reserve", book ? "btn--outlined" : "btn--teal"]} href={reserve} target="_blank" rel="noopener">WhatsApp Now</a>
-        <a href={r.href} class="link-more">View Room</a>
-      </div>
+      <a href={r.href} class="link-more">View Room</a>
+    </div>
+    <div class="avail-card__actions">
+      <a class="btn btn--teal js-book" href={`${url("/booking/")}?room=${r.slug}#booking-form`}>Mail Now</a>
+      <a class="btn btn--outlined js-reserve" href={reserve} target="_blank" rel="noopener">WhatsApp Now</a>
     </div>
   </div>
 </article>

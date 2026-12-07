@@ -12,7 +12,11 @@ const delays = ["reveal-d1", "reveal-d2", "", "reveal-d1", "reveal-d2"];
           <span class="label">{explore.label}</span>
           <h3>{explore.title}</h3>
           <p>{explore.text}</p>
-          <a href={url("/things-to-do/")} class="btn btn--teal btn--small" style="margin-top:14px">Experience Bumthang</a>
+          <p class="dest__note">Plan your visit with us directly or through your travel agent.</p>
+          <div class="dest__actions">
+            <a href={url("/things-to-do/")} class="btn btn--teal btn--small">Experience Bumthang</a>
+            <a href={url("/contact/")} class="btn btn--light btn--small">Contact Us</a>
+          </div>
         </div>
       </div>
       {explore.tiles.map((e, i) => (
