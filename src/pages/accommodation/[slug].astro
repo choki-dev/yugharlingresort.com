@@ -74,8 +74,19 @@ const icons: Record<string, string> = { Bed: "bed-s", Inventory: "door", Locatio
     <section class="section section--mist room-gallery-section">
       <div class="container">
         <SectionTitle label="Gallery" thin="Take a look inside" title="Room photos" center class="reveal" />
-        <div class="room-gallery js-lightbox reveal">
-          {r.gallery.map((g, i) => <a href={g.full}><img src={g.thumb} alt={`${r.title} — photo ${i + 1}`} loading="lazy" /></a>)}
+        <div class="room-slider js-room-slider reveal">
+          <div class="room-slider__track js-lightbox" tabindex="0" aria-label={`${r.title} photos`}>
+            {r.gallery.map((g, i) => (
+              <a href={g.full} class="room-slider__slide">
+                <img src={g.full} alt={`${r.title} — photo ${i + 1}`} loading="lazy" />
+              </a>
+            ))}
+          </div>
+          <div class="room-slider__nav">
+            <button class="round-btn js-room-prev" aria-label="Previous photos"><Icon name="arrow-l" /></button>
+            <span class="room-slider__count"><strong class="js-room-current">01</strong> / {String(r.gallery.length).padStart(2, "0")}</span>
+            <button class="round-btn js-room-next" aria-label="Next photos"><Icon name="arrow-r" /></button>
+          </div>
         </div>
       </div>
     </section>

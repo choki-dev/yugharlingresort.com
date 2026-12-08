@@ -17,7 +17,7 @@ import { heroSlides, url } from "../data/site";
         {i === 0 ? <h1 class="hero__title anim">{s.title}</h1> : <h2 class="hero__title anim">{s.title}</h2>}
         <p class="hero__text anim">{s.text}</p>
         <div class="hero__actions anim">
-          <a href={url("/accommodation/")} class="btn btn--light">Explore Our Rooms</a>
+          <a href={s.cta?.href ?? url("/accommodation/")} class="btn btn--light">{s.cta?.label ?? "Explore Our Rooms"}</a>
           <a href={url("/booking/")} class="btn btn--teal">Book Your Stay</a>
         </div>
       </div>

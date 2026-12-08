@@ -11,6 +11,12 @@ import { site, whatsappLink, url, img } from "../data/site";
 import { facilityGroups, keyAmenities } from "../data/pages";
 
 const all = facilityGroups.flatMap((g) => g.items);
+// Small photos under each facility: up to 4 a row, rows kept full (the last photo widens to close a gap)
+const thumbCols = (n: number) => (n <= 4 ? n : n % 3 === 0 ? 3 : 4);
+const lastSpan = (n: number) => {
+  const cols = thumbCols(n), left = n % cols;
+  return left ? `grid-column: span ${cols - left + 1}` : undefined;
+};
 ---
 
 <Layout title={`Facilities | ${site.name}`} description="Dining, bar and lounge, spa and wellness with sauna and hot-stone bath, conference and meeting rooms, and a prayer room at Yugharling Resort, Bumthang.">
@@ -44,8 +50,8 @@ const all = facilityGroups.flatMap((g) => g.items);
                 <div class="avail-card__media facility-card__media js-lightbox">
                   <a href={f.images[0].full} class="facility-card__main"><img src={f.images[0].full} alt={`${f.name} — ${f.local}`} loading="lazy" /></a>
                   {f.images.length > 1 && (
-                    <div class="facility-card__thumbs">
-                      {f.images.slice(1, 4).map((g) => <a href={g.full}><img src={g.thumb} alt={`${f.name} photo`} loading="lazy" /></a>)}
+                    <div class="facility-card__thumbs" style={`--cols:${thumbCols(f.images.length - 1)}`}>
+                      {f.images.slice(1).map((g, i, list) => <a href={g.full} style={i === list.length - 1 ? lastSpan(list.length) : undefined}><img src={g.thumb} alt={`${f.name} photo`} loading="lazy" /></a>)}
                     </div>
                   )}
                 </div>

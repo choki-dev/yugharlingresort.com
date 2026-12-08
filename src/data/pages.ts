@@ -10,7 +10,7 @@ const groups = [
     items: [
       { name: "Soelkhang", local: "Dining", text: ["A welcoming dining space for resort guests to enjoy meals in a warm and comfortable setting."], images: ["dining.jpg", "dining-3.jpg", "dining-2.jpg", "dining-1.jpg"] },
       { name: "Chhangkhang", local: "Bar", text: ["A relaxed bar where guests can unwind and enjoy refreshments after a day of exploring Bumthang."], images: ["bar.jpg", "bar-pool.jpg", "bar-counter.jpg"] },
-      { name: "Trokhang", local: "Lounge & Cafe", text: ["A comfortable lounge and cafe for tea, coffee, light refreshments and informal gatherings."], images: ["lobby-cafe-balcony.jpg", "cafe-counter.jpg", "lobby.jpg", "lobby-chairs.jpg"] },
+      { name: "Trokhang", local: "Lounge & Cafe", text: ["A comfortable lounge and cafe for tea, coffee, light refreshments and informal gatherings."], images: ["lobby-cafe-balcony.jpg", "cafe-counter.jpg", "lobby.jpg", "lobby-chairs.jpg", "cafe-counter-1.jpg", "lobby-1.jpg", "reception.jpg"] },
     ],
   },
   {
@@ -23,7 +23,7 @@ const groups = [
           "Zugdekhang is our dedicated wellness space, designed to support relaxation, renewal and physical well-being. The spa and fitness areas are climate-controlled using energy-efficient heat-pump and fan-coil technology for year-round comfort.",
           "The wellness facilities include spaces for spa treatments, fitness, sauna and hot-stone bathing, creating a peaceful environment in which guests can unwind after travel or a day of sightseeing.",
         ],
-        images: ["hot-stone-bath.jpg", "massage.jpg", "sauna-room.jpg", "gym.jpg"],
+        images: ["hot-stone-bath.jpg", "massage.jpg", "sauna-room.jpg", "gym.jpg", "steam.jpg", "massage-1.jpg", "hot-stone-bath-1.jpg", "gym-1.jpg"],
       },
     ],
     note: {
@@ -85,29 +85,68 @@ export const contact = {
   mapLink: "https://www.google.com/maps/search/?api=1&query=Yu-Gharling%20Resort%20%26%20Spa%20Bumthang",
 };
 
-// How to reach the resort (Contact page, #getting-here). Times are typical and depend on road works,
-// weather and the flight schedule: please confirm before relying on them.
-export const gettingHere = {
-  intro: "Yugharling sits in Chamkhar town in the Bumthang valley of central Bhutan. Most guests arrive through Paro International Airport and continue by a short domestic flight or a scenic drive across the country.",
+// Getting to Bumthang page (text from "getting-to-bumthang.docx"). Heights and times are approximate:
+// weather, road works and festivals change them.
+export const gettingToBumthang = {
+  location: "Yugharling Resort, Jakar, Bumthang, Bhutan",
   directions: "https://www.google.com/maps/dir/?api=1&destination=Yu-Gharling%20Resort%20%26%20Spa%20Bumthang",
-  ways: [
-    {
-      icon: "plane",
-      title: "By Air",
-      points: [
-        "International flights land at Paro International Airport (PBH).",
-        "Domestic flights connect Paro with Bathpalathang Airport (BUT) in Bumthang, a flight of about 30–40 minutes.",
-        "The airport is only a few minutes' drive from the resort; flights are limited and seasonal, so book early.",
-      ],
-    },
-    {
-      icon: "car",
-      title: "By Road",
-      points: [
-        "From Thimphu, the East–West Highway crosses Dochula, Punakha/Wangdue and Trongsa to Bumthang.",
-        "The drive is roughly 270 km and takes about 7–9 hours, with stops at mountain passes and dzongs along the way.",
-        "From Paro add about 1 hour; many guests break the journey with a night in Punakha or Trongsa.",
-      ],
-    },
+  intro: "Bumthang sits at 2,600 metres in central Bhutan. You can fly in from Paro in under an hour, or take the road across three high passes and see the country on the way.",
+  facts: [
+    { value: "2,600 m", label: "Altitude of Jakar" },
+    { value: "< 1 hr", label: "Flight from Paro" },
+    { value: "3", label: "High passes by road" },
+    { value: "270 km", label: "Drive from Thimphu" },
   ],
+  arriving: {
+    intro: "Bhutan has one international airport and three road crossings for visitors. Plan how you enter the country first, then the journey on to Bumthang.",
+    cards: [
+      { icon: "plane", title: "By air into Paro", text: "Most visitors arrive by air at Paro, with flights from cities in India, Nepal, Thailand, Singapore and elsewhere." },
+      { icon: "car", title: "By road at the border", text: "You can also enter by road at Phuentsholing, Gelephu or Samdrup Jongkhar, near the Indian border." },
+      { icon: "suitcase", title: "Visas & entry", text: "Check the current visa and entry requirements before you book. The official tourism and immigration websites have the latest rules or discuss with your Tour operator." },
+    ],
+  },
+  ways: [
+    { icon: "plane", title: "By air", time: "About 30 to 45 minutes from Paro", text: "Fly into Paro, Bhutan’s only international airport, then take a domestic flight to Bathpalathang Airport in Jakar, a short drive from the resort. Flights are weather-dependent and seats are limited, so book early and keep your plans flexible." },
+    { icon: "car", title: "By road", time: "8 to 9 hours from Thimphu", text: "The highway runs through Dochula, Wangdue, Pele La, Trongsa and Yotong La. Plan one overnight stop in Trongsa or Wangdue if you prefer a shorter day on the road or you can plan 2 nights overnight if you prefer to visit Punakha Dzong." },
+    { icon: "bus", title: "By bus", time: "A full day of travel", text: "Public buses run to Bumthang from Thimphu and other towns. They are the lowest-cost option and a good way to see daily life along the highway." },
+  ],
+  road: {
+    intro: "The drive from Thimphu to Jakar is about 270 km. Heights are approximate.",
+    stops: [
+      { place: "Thimphu", height: 2320, note: "Start of the drive" },
+      { place: "Dochula Pass", height: 3100, note: "First pass, with Himalayan views", pass: true },
+      { place: "Wangdue or Punakha", height: 1350, note: "Lowest point on the route" },
+      { place: "Pele La Pass", height: 3420, note: "Second pass", pass: true },
+      { place: "Trongsa", height: 2050, note: "Home to the largest dzong in Bhutan" },
+      { place: "Yotong La Pass", height: 3425, note: "Third pass", pass: true },
+      { place: "Jakar", height: 2600, note: "Bumthang and the resort", end: true },
+    ],
+  },
+  journey: {
+    intro: "If you are driving, break the trip into three days. You see Punakha or Phobjikha and Trongsa on the way, and no day is longer than a few hours behind the wheel.",
+    days: [
+      { day: "Day 1", title: "Thimphu or Paro to Punakha or Phobjikha", text: "Cross Dochula and stop for the view of the Himalayas. Visit Punakha Dzong, or go on to the glacial valley of Phobjikha.", stay: "Overnight in Punakha or Phobjikha", drive: "About 3 hours from Thimphu to Punakha, if you want to continue to Phobjikha then another 2.5 hours" },
+      { day: "Day 2", title: "Punakha or Phobjikha to Trongsa", text: "Cross Pele La and arrive at Trongsa, home to the largest dzong in Bhutan. Take time to walk through it.", stay: "Overnight in Trongsa", drive: "About 3 to 5 hours of driving, depending on where you started" },
+      { day: "Day 3", title: "Trongsa to Bumthang", text: "Cross Yotong La and descend into the Chumey valley, then on to Jakar and the resort.", stay: "You arrive in time for the afternoon", drive: "About 2.5 hours" },
+    ],
+    back: { title: "Heading back", text: "Fly from Bumthang to Paro if you want a shorter return. Or drive back along the same road: Bumthang, Punakha, then Thimphu or Paro. Allow a full day to reach Punakha and plan a night there before the last stretch to Thimphu or Paro." },
+  },
+  times: {
+    note: "Approximate times. Weather, road works and festivals can change them.",
+    rows: [
+      { from: "Paro", way: "Domestic flight, or road via Thimphu", time: "30 to 45 minutes by air; about 10 hours by road" },
+      { from: "Thimphu", way: "Road", time: "8 to 9 hours" },
+      { from: "Wangdue Phodrang", way: "Road", time: "About 5 to 6 hours" },
+      { from: "Trongsa", way: "Road", time: "About 2.5 hours" },
+      { from: "Mongar", way: "Road over Thrumshing La", time: "About 6 to 7 hours" },
+    ],
+  },
+  tips: [
+    { title: "Leave early", text: "Mountain roads are slower than the distance suggests, and mist often settles after midday." },
+    { title: "Car sickness", text: "If you get car sick, take medication before the first pass. The road has many bends." },
+    { title: "Winter passes", text: "In winter, snow can close Pele La, Yotong La or Thrumshing La for a few hours. Check conditions the day before." },
+    { title: "Pack a warm layer", text: "Bumthang is cool even in summer, and cold at night." },
+    { title: "Give yourself a gentle first day", text: "Jakar is at 2,600 metres, so rest and drink water after a long journey." },
+  ],
+  disclaimer: "Travel times and flight availability are approximate and change with season and weather. Please confirm with your Tour Operator.",
 };

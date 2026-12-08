@@ -1,0 +1,191 @@
+---
+// Getting to Bumthang: a clean, simple travel guide. Text lives in src/data/pages.ts (gettingToBumthang).
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Overlays from "../components/Overlays.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import Icon from "../components/Icon.astro";
+import { site, url, photo, whatsappLink } from "../data/site";
+import { gettingToBumthang as g } from "../data/pages";
+
+const delays = ["", "reveal-d1", "reveal-d2", "reveal-d3"];
+const metres = (h: number) => `${h.toLocaleString("en-US")} m`;
+---
+
+<Layout title={`Getting to Bumthang | ${site.name}`} description="How to reach Yugharling Resort in Jakar, Bumthang: arriving in Bhutan, flights from Paro, the road over three high passes, a suggested three-day drive, travel times and tips.">
+  <Header />
+  <Overlays />
+
+  <main class="gtb">
+    <PageHero
+      image={photo("Bumthang.jpg")}
+      script="your journey to"
+      title="Bumthang"
+      crumbs={[{ label: "Getting to Bumthang" }]}
+      cta={{ href: "#overview", label: "Plan Your Journey" }}
+    />
+
+    <!-- Intro -->
+    <section class="section" id="overview">
+      <div class="container">
+        <SectionTitle label={g.location} thin="Your journey to Jakar" title="Getting to Bumthang" center class="reveal">
+          <p>{g.intro}</p>
+        </SectionTitle>
+        <dl class="gtb-facts reveal">
+          {g.facts.map((f) => (
+            <div>
+              <dd>{f.value}</dd>
+              <dt>{f.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Arriving in Bhutan -->
+    <section class="section section--mist" id="arriving">
+      <div class="container gtb-split">
+        <SectionTitle label="Step 1" thin="By air & by road" title="Arriving in Bhutan" class="reveal">
+          <p>{g.arriving.intro}</p>
+        </SectionTitle>
+        <ul class="gtb-list">
+          {g.arriving.cards.map((c, i) => (
+            <li class:list={["reveal", delays[i]]}>
+              <Icon name={c.icon} />
+              <div>
+                <h4>{c.title}</h4>
+                <p>{c.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Three ways to reach us -->
+    <section class="section" id="ways">
+      <div class="container">
+        <SectionTitle label="Step 2" thin="Fly, drive or take the bus" title="Three Ways to Reach Us" center class="reveal" />
+        <div class="gtb-cols">
+          {g.ways.map((w, i) => (
+            <article class:list={["reveal", delays[i]]}>
+              <Icon name={w.icon} class="gtb-cols__icon" />
+              <h4>{w.title}</h4>
+              <span class="gtb-time">{w.time}</span>
+              <p>{w.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="gtb-actions reveal">
+          <a href={g.directions} class="btn btn--teal" target="_blank" rel="noopener">Directions on Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The road from Thimphu to Jakar -->
+    <section class="section section--mist" id="road">
+      <div class="container">
+        <SectionTitle label="By Road" thin="About 270 km over three passes" title="The Road from Thimphu to Jakar" center class="reveal">
+          <p>{g.road.intro}</p>
+        </SectionTitle>
+        <ol class="gtb-route reveal">
+          {g.road.stops.map((s) => (
+            <li class:list={{ "is-pass": s.pass, "is-end": s.end }}>
+              <span class="gtb-route__dot"></span>
+              <h4>{s.place}</h4>
+              <span class="gtb-route__h">{metres(s.height)}</span>
+              <p>{s.note}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="gtb-legend reveal"><span class="gtb-route__dot is-pass"></span>Mountain pass</p>
+      </div>
+    </section>
+
+    <!-- Suggested road journey -->
+    <section class="section" id="journey">
+      <div class="container">
+        <SectionTitle label="Thimphu to Bumthang" thin="Three unhurried days" title="A Suggested Road Journey" center class="reveal">
+          <p>{g.journey.intro}</p>
+        </SectionTitle>
+        <div class="gtb-cols gtb-cols--days">
+          {g.journey.days.map((d, i) => (
+            <article class:list={["reveal", delays[i]]}>
+              <span class="label">{d.day}</span>
+              <h4>{d.title}</h4>
+              <p>{d.text}</p>
+              <ul class="gtb-meta">
+                <li><Icon name="bed" />{d.stay}</li>
+                <li><Icon name="clock" />{d.drive}</li>
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div class="gtb-back reveal">
+          <h4>{g.journey.back.title}</h4>
+          <p>{g.journey.back.text}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel times -->
+    <section class="section section--mist" id="times">
+      <div class="container">
+        <SectionTitle label="How long to Jakar" thin="At a glance" title="Travel Times" center class="reveal">
+          <p>{g.times.note}</p>
+        </SectionTitle>
+        <table class="gtb-table reveal">
+          <thead>
+            <tr><th scope="col">From</th><th scope="col">Best way</th><th scope="col">Time to Jakar</th></tr>
+          </thead>
+          <tbody>
+            {g.times.rows.map((r) => (
+              <tr>
+                <th scope="row" data-label="From">{r.from}</th>
+                <td data-label="Best way">{r.way}</td>
+                <td data-label="Time to Jakar">{r.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section class="section" id="tips">
+      <div class="container">
+        <SectionTitle label="Before You Go" thin="A few things to know" title="Tips for the Journey" center class="reveal" />
+        <ol class="gtb-tips">
+          {g.tips.map((t, i) => (
+            <li class:list={["reveal", delays[i % 2]]}>
+              <span class="gtb-tips__no">0{i + 1}</span>
+              <div>
+                <h4>{t.title}</h4>
+                <p>{t.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section section--dark avail-cta">
+      <div class="container reveal">
+        <span class="label">Contact &amp; Booking</span>
+        <h2><span class="thin">Yugharling Resort &amp; Wellness Spa</span>Need Help Planning?</h2>
+        <svg class="ornament"><use href="#i-wave" /></svg>
+        <p>{g.disclaimer}</p>
+        <div class="avail-cta__actions">
+          <a href={url("/booking/")} class="btn btn--light">Book Your Stay</a>
+          <a href={url("/contact/")} class="btn btn--light">Contact Us</a>
+          <a href={whatsappLink(["I would like help planning my journey to Bumthang."])} class="btn btn--teal" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

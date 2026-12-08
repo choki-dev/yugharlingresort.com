@@ -24,8 +24,10 @@ interface Props {
   description?: string;
   /** Social preview image (root-relative, base included) */
   image?: string;
+  /** Keep this page out of search results (no canonical link), e.g. the 404 page */
+  noindex?: boolean;
 }
-const { title = `${site.name} | Bumthang, Bhutan`, description = site.description, image = img("resort-view.jpg") } = Astro.props;
+const { title = `${site.name} | Bumthang, Bhutan`, description = site.description, image = img("resort-view.jpg"), noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
@@ -61,7 +63,7 @@ const hotelSchema = {
     <title>{title}</title>
     {[fontHead, fontBody, fontLabel].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href={url("/sitemap-index.xml")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

@@ -128,6 +128,37 @@
   }, { threshold: 0.6 });
   $$("[data-count]").forEach((el) => countObserver.observe(el));
 
+  /* ---------- Room photo slider (two at a time, one on phones) ---------- */
+  $$(".js-room-slider").forEach((slider) => {
+    const track = $(".room-slider__track", slider);
+    const slides = $$(".room-slider__slide", track);
+    const prev = $(".js-room-prev", slider);
+    const next = $(".js-room-next", slider);
+    const current = $(".js-room-current", slider);
+    const step = () => slides[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+    const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+
+    function update() {
+      const first = Math.round(track.scrollLeft / step());
+      const last = Math.min(slides.length, first + perView());
+      current.textContent = perView() > 1 && last - first > 1
+        ? `${String(first + 1).padStart(2, "0")}–${String(last).padStart(2, "0")}`
+        : String(first + 1).padStart(2, "0");
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      slider.classList.toggle("is-static", slides.length <= perView());
+    }
+    prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => track.scrollBy({ left: step() }));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: step() }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   /* ---------- Gallery lightbox ---------- */
   const lightbox = $("#lightbox");
   const lbImg = $("img", lightbox);

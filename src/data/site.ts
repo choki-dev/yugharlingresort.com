@@ -54,8 +54,8 @@ export const navLeft = [
 ];
 
 export const navRight = [
-  { href: url("/things-to-do/"), label: "Bumthang" },
-  { href: url("/booking/"), label: "Booking" },
+  { href: url("/things-to-do/"), label: "Explore Bumthang" },
+  { href: url("/getting-to-bumthang/"), label: "Getting to Bumthang" },
   { href: url("/contact/"), label: "Contact" },
 ];
 
@@ -86,6 +86,49 @@ export const heroSlides = [
     image: img("balcony.jpg"),
     align: "top",
     sky: "bright",
+  },
+  // Facility slides: wording from the Facilities content; the first button opens that facility
+  {
+    script: "Zugdekhang · Spa & Wellness",
+    title: "Wellness",
+    text: "Zugdekhang is our dedicated wellness space, designed to support relaxation, renewal and physical well-being.",
+    image: img("hot-stone-bath-1.jpg"),
+    cta: { href: url("/facilities/#zugdekhang"), label: "Explore Wellness" },
+  },
+  {
+    script: "Spa treatments, sauna & hot-stone bathing",
+    title: "Renewal",
+    text: "A peaceful environment in which guests can unwind after travel or a day of sightseeing.",
+    image: img("massage-1.jpg"),
+    cta: { href: url("/facilities/#zugdekhang"), label: "Explore the Spa" },
+  },
+  {
+    script: "Zugdekhang · Fitness",
+    title: "Fitness",
+    text: "The spa and fitness areas are climate-controlled using energy-efficient heat-pump and fan-coil technology for year-round comfort.",
+    image: img("gym-1.jpg"),
+    cta: { href: url("/facilities/#zugdekhang"), label: "Explore Facilities" },
+  },
+  {
+    script: "Choesham · Altar & Prayer Room",
+    title: "Stillness",
+    text: "Choesham offers a quiet space reflecting Bhutan's spiritual traditions, providing guests with an environment for contemplation and prayer.",
+    image: img("yoga-room-1.jpg"),
+    cta: { href: url("/facilities/#choesham"), label: "Discover Choesham" },
+  },
+  {
+    script: "Tshogkhang · Conference & Meetings",
+    title: "Meetings",
+    text: "A dedicated setting for meetings, conferences, workshops and group events, suited to both formal programs and private gatherings.",
+    image: img("conference-1.jpg"),
+    cta: { href: url("/facilities/#tshogkhang"), label: "Plan an Event" },
+  },
+  {
+    script: "Soelkhang · Dining",
+    title: "Dining",
+    text: "A welcoming dining space for resort guests to enjoy meals in a warm and comfortable setting.",
+    image: img("dining-2.jpg"),
+    cta: { href: url("/facilities/#soelkhang"), label: "Explore Dining" },
   },
 ];
 
@@ -137,6 +180,12 @@ export const gallery = [
   { file: "bonfire.jpg", alt: "Evening bonfire on the terrace" },
   { file: "bar-pool.jpg", alt: "Bar with pool table" },
   { file: "yoga-room.jpg", alt: "Choesham altar room" },
+  { file: "hot-stone-bath-1.jpg", alt: "Hot-stone bath deck with valley view" },
+  { file: "massage-1.jpg", alt: "Spa treatment room" },
+  { file: "steam.jpg", alt: "Steam room" },
+  { file: "gym-1.jpg", alt: "Fitness room" },
+  { file: "conference-1.jpg", alt: "Tshogkhang conference room" },
+  { file: "yoga-room-1.jpg", alt: "Choesham altar and prayer room" },
 ].map((g) => ({ full: img(g.file), thumb: thumb(g.file), alt: g.alt }));
 
 /* ---------- 2. About Us ---------- */
@@ -193,8 +242,8 @@ const roomList = [
   },
   {
     slug: "family-room", title: "Family Room", script: "valley view",
-    intro: "A spacious and practical choice for families or small groups. Located in the main building, the room offers generous interior space and a valley-facing window.",
-    details: [["Bed", "1 Double + 2 Twin beds"], ["Inventory", "2 rooms"], ["Location", "Main building"], ["Balcony", "No"]],
+    intro: "A spacious and practical choice for families or small groups with panoramic valley view. Located in the main building, the room offers generous interior space.",
+    details: [["Bed", "1 Double + 2 Twin beds"], ["Inventory", "2 rooms"], ["Location", "Main building"], ["Balcony", "No"], ["View", "Bumthang Valley"]],
     image: img("family-room.jpg"),
     gallery: ["family-room.jpg", "family-room-2.jpg", "family-bathroom.jpg"],
     rate: 9500, count: 2, beds: "1 Double + 2 Twin beds", occupancy: 4, valleyView: true, balcony: false, tag: "Valley View",
@@ -263,6 +312,8 @@ export const sustainability = {
     { title: "Heat-Pump Hot Water", text: "Hot water throughout the resort is provided by energy-efficient heat-pump systems, reducing electricity use compared with conventional resistance heating.", image: img("bathroom.jpg") },
     { title: "Fresh-Air Ventilation", text: "Energy Recovery Ventilation (ERV) brings fresh air into guest and common areas while helping conserve indoor heating energy.", image: img("suite-sitting.jpg") },
     { title: "Efficient Spa Comfort", text: "Spa and wellness areas use heat-pump and fan-coil systems to maintain comfortable indoor conditions efficiently.", image: img("sauna-room.jpg") },
+    { title: "LED Lights", text: "As part of its commitment to environmental sustainability and energy conservation, Yugharling Resort & Wellness Spa has adopted energy-efficient LED lighting throughout the property, complemented by solar-powered lighting in selected outdoor areas.", image: img("dining-2.jpg") },
+    { title: "Waste Reduction", text: "Organic waste generated from the kitchen, dining facilities and gardens, including vegetable peelings, fruit waste, tea leaves, coffee grounds, dry leaves and grass cuttings, is segregated at source and collected in designated composting pits within the resort premises.", image: img("composting-pit.jpg") },
     { title: "Local & Mindful", text: "We support local artisans, use locally sourced produce and herbs where practical, and follow waste-reduction practices including segregation, composting and recycling.", image: img("gift-shop.jpg") },
   ],
 };
